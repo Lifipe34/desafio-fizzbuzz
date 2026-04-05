@@ -5,3 +5,6 @@ def test_retorna_fizz_quando_numero_eh_3():
 
 def test_retorna_buzz_quando_numero_eh_5():
     assert fizzbuzz(5) == "Buzz"
+
+def test_retorna_fizzbuzz_quando_numero_eh_15():
+    assert fizzbuzz(15) == "FizzBuzz"
