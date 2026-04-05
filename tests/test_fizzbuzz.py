@@ -1,13 +1,16 @@
+import pytest
 from src.fizzbuzz import fizzbuzz
 
-def test_retorna_fizz_quando_numero_eh_3():
-    assert fizzbuzz(3) == "Fizz"
-
-def test_retorna_buzz_quando_numero_eh_5():
-    assert fizzbuzz(5) == "Buzz"
-
-def test_retorna_fizzbuzz_quando_numero_eh_15():
-    assert fizzbuzz(15) == "FizzBuzz"
-
-def test_retorna_proprio_numero_como_string():
-    assert fizzbuzz(2) == "2"
+@pytest.mark.parametrize("entrada, esperado", [
+    (3, "Fizz"),
+    (6, "Fizz"),
+    (5, "Buzz"),
+    (10, "Buzz"),
+    (15, "FizzBuzz"),
+    (30, "FizzBuzz"),
+    (1, "1"),
+    (2, "2"),
+    (4, "4")
+])
+def test_fizzbuzz_casos(entrada, esperado):
+    assert fizzbuzz(entrada) == esperado
